@@ -1,0 +1,115 @@
+1. brew --version.  
+    if not install /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+2. Install python:
+    brew install python
+3. python3 --version.  // Python 3.9.6 (System)
+4. See which Python is actually being used
+   which - a pythons  
+   
+   --> This will list all python3 binaries in your PATH. 
+        /usr/bin/python3
+       /opt/homebrew/bin/python3
+5. Check Homebrew’s Python location
+   ls -l /opt/homebrew/bin/python3
+
+    --> It should point to /opt/homebrew/opt/python@3.13/bin/python3.13.
+6. Force Homebrew Python as Default
+    # 1. Make sure Homebrew Python is linked
+    brew link python@3.13 --force --overwrite
+
+    # 2. Put Homebrew bin at the very front of PATH
+    echo 'export PATH="/opt/homebrew/bin:/opt/homebrew/opt/python@3.13/bin:$PATH"' >> ~/.zshrc
+
+    # 3. Reload shell
+    source ~/.zshrc
+
+7. python3 --version
+   Python 3.13.7
+
+8. # Create a new virtual environment
+python3 -m venv .venv
+
+# Activate it
+source .venv/bin/activate
+
+uvicorn agents.host_agent.main:app --port 8000 --reload 
+
+uvicorn agents.req2testcase_agent.main:app --port 8001 --reload
+uvicorn agents.testcase2cypress_agent.main:app --port 8002 --reload
+uvicorn agents.testcase2playwright_agent.main:app --port 8003 --reload
+
+
+uvicorn testcase_mcp_server.main:app --port 8004 --reload
+uvicorn cypress_mcp_server.main:app --port 8005 --reload  
+uvicorn playwright_mcp_server.main:app --port 8006 --reload 
+
+
+
+streamlit run ./frontend/streamlit_app.py
+
+🔹 Step 1: Open Extensions Marketplace
+
+Open VS Code.
+
+On the left sidebar, click the Extensions icon (looks like four squares, last one detached).
+
+Or press ⌘ + Shift + X.
+
+🔹 Step 2: Search for Python
+
+In the search bar, type Python.
+
+Look for “Python” by Microsoft (official extension).
+
+Publisher: ms-python.python
+
+It has millions of downloads and a yellow Python logo 🐍.
+
+🔹 Step 3: Install
+
+Click Install.
+
+After installing, VS Code may prompt you to also install Pylance (the recommended language server). → Click Install if prompted.
+
+🔹 Step 4: Select Python Interpreter
+
+Press ⌘ + Shift + P → type Python: Select Interpreter.
+
+Choose your project’s interpreter (e.g., .venv/bin/python inside your genai-qa-multi-agent-system).
+
+🔹 Step 5: Test
+
+Open any .py file.
+
+Hover or ⌘ + Click on a function → it should now navigate to the definition.
+
+settings.json config so VS Code always picks up your .venv Python environment automatically
+
+🔹 Step 1: Open Workspace Settings
+
+In VS Code, go to your project folder (genai-qa-multi-agent-system).
+
+Open the command palette → ⌘ + Shift + P.
+
+Type Preferences: Open Workspace Settings (JSON) → hit enter.
+
+🔹 Step 2: Add Python Interpreter Path
+
+Add this snippet (adjust path if needed for your .venv):
+
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}"
+  ]
+}
+
+🔹 Step 3: Reload VS Code
+
+Close and reopen VS Code.
+
+Open a terminal (⌘ + ``) → it should auto-activate your .venv`.
+
+Try ⌘ + Click on an import or method → it should now navigate properly.
